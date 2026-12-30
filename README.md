@@ -137,7 +137,7 @@ Lead → enrolment: **13.1%** · Avg days to offer: **23.0** · Offers over 21-d
 | `data/fact_applications.csv` | 1,429 leads with source, stage reached, key dates and days to offer |
 | `data/dim_program.csv` | 23 programs with field, level, market and tuition |
 | `data/dim_market.csv` | 5 markets with currency |
-| `dax_measures.dax` | All 20 DAX measures, grouped by purpose |
+| `dax_measures.dax` | All 19 DAX measures, grouped by purpose |
 | `power_query.m` | Load, typing, stage number, data quality filter and a date table |
 
 ### 🧠 Power BI techniques used
