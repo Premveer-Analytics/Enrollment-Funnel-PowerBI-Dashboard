@@ -1,0 +1,24 @@
+program_id,program_name,field,level,market_id,tuition_usd
+PR001,BSc Business Analytics,Business Analytics,Bachelors,UK,30100
+PR002,MSc Data Science,Data Science,Masters,UK,31200
+PR003,MSc Computer Science,Computer Science,Masters,UK,23100
+PR004,MBA,MBA,Masters,UK,22200
+PR005,MSc Engineering Management,Engineering Management,Masters,UK,22600
+PR006,MSc Business Analytics,Business Analytics,Masters,CA,24600
+PR007,MSc Data Science,Data Science,Masters,CA,25900
+PR008,MSc Computer Science,Computer Science,Masters,CA,25000
+PR009,BSc Public Health,Public Health,Bachelors,CA,27100
+PR010,BSc Business Analytics,Business Analytics,Bachelors,AU,28400
+PR011,MSc Data Science,Data Science,Masters,AU,33000
+PR012,MSc Computer Science,Computer Science,Masters,AU,38700
+PR013,MBA,MBA,Masters,AU,34800
+PR014,MSc Public Health,Public Health,Masters,AU,36600
+PR015,MSc Business Analytics,Business Analytics,Masters,DE,10900
+PR016,MBA,MBA,Masters,DE,9200
+PR017,MSc Public Health,Public Health,Masters,DE,7500
+PR018,BSc Engineering Management,Engineering Management,Bachelors,DE,9600
+PR019,MSc Business Analytics,Business Analytics,Masters,IE,18700
+PR020,BSc Data Science,Data Science,Bachelors,IE,27000
+PR021,MSc Computer Science,Computer Science,Masters,IE,17500
+PR022,MBA,MBA,Masters,IE,19200
+PR023,BSc Public Health,Public Health,Bachelors,IE,22500
