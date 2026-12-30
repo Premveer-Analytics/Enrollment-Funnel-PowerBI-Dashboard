@@ -122,4 +122,48 @@ Lead → enrolment: **13.1%** · Avg days to offer: **23.0** · Offers over 21-d
 
 ---
 
+### 🧭 Approach
+
+1. **Stakeholder discovery.** Interviewed admissions, marketing and operations leads to list the decisions the dashboard must support.
+2. **KPI definitions first.** Agreed one definition per KPI (above) before building, so every team reads the same numbers.
+3. **Data model.** Shaped the raw extract in Power Query, added a stage number so DAX can count everyone who reached a stage, and built a star schema with one fact and three dimensions.
+4. **Measures.** Wrote DAX for volume, conversion, speed, value, trend and ranking, with conditional colours for quick reading.
+5. **Validation.** Reconciled stage counts and conversion rates against the source CSV before sharing.
+
+### 📁 Repository structure
+
+| Path | Contents |
+|---|---|
+| `data/fact_applications.csv` | 1,429 leads with source, stage reached, key dates and days to offer |
+| `data/dim_program.csv` | 23 programs with field, level, market and tuition |
+| `data/dim_market.csv` | 5 markets with currency |
+| `dax_measures.dax` | All 20 DAX measures, grouped by purpose |
+| `power_query.m` | Load, typing, stage number, data quality filter and a date table |
+
+### 🧠 Power BI techniques used
+
+| Technique | Where |
+|---|---|
+| Star schema, single-direction relationships | Fact to program, market and date |
+| `CALCULATE` with filter conditions | Stage counts and SLA breaches |
+| `DIVIDE` for safe ratios | All conversion rates |
+| `SUMX` with `RELATED` | Enrolled tuition |
+| Time intelligence: `DATEADD`, `TOTALYTD` | Month-over-month leads, enrolments to date |
+| `RANKX` and `SWITCH(TRUE())` | Market ranking and conditional colours |
+| Power Query data quality rules | Offers dated before applications are excluded |
+
+### ⚠️ Assumptions and limitations
+
+- The dataset is synthetic; stage rates and timelines are modelled on a typical admissions funnel.
+- The 21-day offer SLA is an assumed operations target.
+- Tuition is a list price in USD; scholarships and currency movements are not modelled.
+
+### 🔜 Next steps
+
+- Add a cohort view by intake to forecast enrolments from paid deposits.
+- Track cost per lead by source to turn conversion into true ROI.
+- Schedule refresh from the CRM and set alerts when SLA breaches exceed 50%.
+
+---
+
 👤 **Premveer Yadav** · Business Analyst · [LinkedIn](https://www.linkedin.com/in/premveeryadavofficial/)
