@@ -1,0 +1,83 @@
+// =============================================================
+// Enrollment Funnel KPI Dashboard: DAX measures
+// Table names: fact_applications, dim_program, dim_market, dim_date
+// Stage order (stage_number column added in Power Query):
+// 1 Lead · 2 Applied · 3 Offer · 4 Deposit Paid · 5 Enrolled
+// =============================================================
+
+// ---------- Volume ----------
+Leads =
+COUNTROWS ( fact_applications )
+
+Applications =
+CALCULATE ( [Leads], fact_applications[stage_number] >= 2 )
+
+Offers =
+CALCULATE ( [Leads], fact_applications[stage_number] >= 3 )
+
+Deposits =
+CALCULATE ( [Leads], fact_applications[stage_number] >= 4 )
+
+Enrolments =
+CALCULATE ( [Leads], fact_applications[stage_number] = 5 )
+
+// ---------- Conversion rates ----------
+Lead to Application % =
+DIVIDE ( [Applications], [Leads] )
+
+Application to Offer % =
+DIVIDE ( [Offers], [Applications] )
+
+Offer to Deposit % =
+DIVIDE ( [Deposits], [Offers] )
+
+Deposit to Enrolment % =
+DIVIDE ( [Enrolments], [Deposits] )
+
+Lead to Enrolment % =
+DIVIDE ( [Enrolments], [Leads] )
+
+// ---------- Speed ----------
+Avg Days to Offer =
+AVERAGE ( fact_applications[days_to_offer] )
+
+Offers Over SLA =
+// SLA agreed with operations: an offer within 21 days of application
+CALCULATE ( [Offers], fact_applications[days_to_offer] > 21 )
+
+Offer SLA Breach % =
+DIVIDE ( [Offers Over SLA], [Offers] )
+
+// ---------- Value ----------
+Enrolled Tuition (USD) =
+SUMX (
+    FILTER ( fact_applications, fact_applications[stage_number] = 5 ),
+    RELATED ( dim_program[tuition_usd] )
+)
+
+Tuition per Lead (USD) =
+DIVIDE ( [Enrolled Tuition (USD)], [Leads] )
+
+// ---------- Trend ----------
+Leads MoM % =
+VAR CurrentMonth = [Leads]
+VAR PreviousMonth =
+    CALCULATE ( [Leads], DATEADD ( dim_date[Date], -1, MONTH ) )
+RETURN
+    DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth )
+
+Enrolments YTD =
+TOTALYTD ( [Enrolments], dim_date[Date] )
+
+// ---------- Ranking & formatting ----------
+Market Rank by Conversion =
+RANKX ( ALL ( dim_market[market_name] ), [Lead to Enrolment %], , DESC, DENSE )
+
+Conversion Colour =
+// Used as conditional formatting on the market and source tables
+SWITCH (
+    TRUE (),
+    [Lead to Enrolment %] >= 0.15, "#2E7D32",
+    [Lead to Enrolment %] >= 0.10, "#F9A825",
+    "#C62828"
+)
