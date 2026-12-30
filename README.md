@@ -7,6 +7,8 @@ A Power BI reporting model for an international study-abroad platform. It tracks
 
 > The dataset is synthetic and was generated for this project. Its stages, lead sources and timelines follow how a real admissions funnel works.
 
+![Preview of the executive overview page: KPI cards, funnel by stage and conversion by lead source](dashboard-preview.svg)
+
 ---
 
 ### 📌 Business problem
